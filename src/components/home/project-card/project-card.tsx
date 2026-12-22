@@ -155,7 +155,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = (props) => {
   } = props;
 
   const route =
-    // eslint-disable-next-line no-nested-ternary
     type === ContentType.Paper
       ? `/papers/${projectId}`
       : type === ContentType.Blog
@@ -184,14 +183,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = (props) => {
           </>
         )}
         <Type>
-          {
-            // eslint-disable-next-line no-nested-ternary
-            type === ContentType.Paper
-              ? "Paper"
-              : type === ContentType.Blog
-                ? "Blog"
-                : "Project"
-          }
+          {type === ContentType.Paper
+            ? "Paper"
+            : type === ContentType.Blog
+              ? "Blog"
+              : "Project"}
         </Type>
       </Container>
     </InvisibleCard>

@@ -338,7 +338,6 @@ export class Classifai3D extends CanvasController {
   private hovers = (index: number) => this.hoveredStructureIndex === index;
 
   public updateColor = (index: number) => {
-    // eslint-disable-next-line no-nested-ternary
     const color = this.selects(index)
       ? this.hovers(index)
         ? hoveredSelectedStructureColor
@@ -363,9 +362,7 @@ export class Classifai3D extends CanvasController {
       const canvasBox = this.canvas.getBoundingClientRect();
 
       const style = getComputedStyle(this.canvas);
-      // eslint-disable-next-line radix
       const borderLeft = parseInt(style.borderLeftWidth);
-      // eslint-disable-next-line radix
       const borderTop = parseInt(style.borderTopWidth);
 
       pointer = {

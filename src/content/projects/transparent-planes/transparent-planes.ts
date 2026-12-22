@@ -181,17 +181,14 @@ export class TransparentPlanes extends CanvasController {
     const renderLastOctant = cameraOctant;
 
     this.planes.flat().forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 1;
     });
 
     getOctantPlanes(renderFirstOctant, this.planes).forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 0;
     });
 
     getOctantPlanes(renderLastOctant, this.planes).forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 2;
     });
   };
