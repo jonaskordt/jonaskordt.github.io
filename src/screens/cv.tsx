@@ -52,7 +52,7 @@ export const CV: React.FC = () => {
         <QuickInfo /> */}
         <StyledHeading text="Work Experience" />
         {work.map((w) => {
-          return <CVEntry key={w.heading} {...w} />;
+          return <CVEntry key={`${w.heading} ${w.organization}`} {...w} />;
         })}
         <StyledHeading text="Education" />
         {education.map((e) => {
