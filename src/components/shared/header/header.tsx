@@ -37,9 +37,16 @@ const NameContainer = styled(ContentContainer)`
 `;
 
 const NameLink = styled(Link)`
+  border-radius: 10px;
   color: unset;
   display: block;
   text-decoration: none;
+  width: fit-content;
+
+  &:focus-visible {
+    outline: 2px solid ${color("focus")};
+    outline-offset: 5px;
+  }
 `;
 
 const PortraitContainer = styled(ContentContainer)`

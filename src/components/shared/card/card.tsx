@@ -29,6 +29,9 @@ const Container = styled(FlexColumn)`
   &:active {
     box-shadow: ${border("active")};
   }
+  &:focus-visible {
+    outline: 2px solid ${color("focus")};
+  }
   &:visited {
     color: unset;
   }

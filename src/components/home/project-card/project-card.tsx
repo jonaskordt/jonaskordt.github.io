@@ -106,7 +106,8 @@ const InvisibleCard = styled(Card)<{ $isLast?: boolean }>`
           border-bottom: solid 1px ${color("border")};
         `}
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     box-shadow: none;
 
     .image {
@@ -124,6 +125,11 @@ const InvisibleCard = styled(Card)<{ $isLast?: boolean }>`
 
   &:active {
     box-shadow: none;
+  }
+
+  /* The image already shows the focus. */
+  &:focus-visible {
+    outline: none;
   }
 `;
 
