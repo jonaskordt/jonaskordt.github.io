@@ -32,20 +32,20 @@ const Track = styled.div`
   }
 `;
 
-const TrackFiller = styled.div<{ normalizedValue: number }>`
+const TrackFiller = styled.div<{ $normalizedValue: number }>`
   background-color: ${color("green")};
   border-radius: inherit;
   bottom: 0;
   left: 0;
-  right: ${(props) => `${(1 - props.normalizedValue) * 100}`}%;
+  right: ${(props) => `${(1 - props.$normalizedValue) * 100}`}%;
   position: absolute;
   top: 0;
 `;
 
-const KnubWrapper = styled.div<{ normalizedValue: number }>`
+const KnubWrapper = styled.div<{ $normalizedValue: number }>`
   position: absolute;
   top: 50%;
-  right: ${(props) => `${(1 - props.normalizedValue) * 100}`}%;
+  right: ${(props) => `${(1 - props.$normalizedValue) * 100}`}%;
 `;
 
 const Knub = styled.div`
@@ -145,8 +145,8 @@ export const SliderControl: React.FC<SliderControlProps> = (props) => {
         }
         ref={trackRef}
       >
-        <TrackFiller normalizedValue={normalizedValue} />
-        <KnubWrapper normalizedValue={normalizedValue}>
+        <TrackFiller $normalizedValue={normalizedValue} />
+        <KnubWrapper $normalizedValue={normalizedValue}>
           <Knub />
         </KnubWrapper>
       </Track>

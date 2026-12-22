@@ -39,7 +39,7 @@ const toolBarStyling = css`
   height: 20px;
   padding: 10px;
 
-  :hover {
+  &:hover {
     box-shadow: ${shadow("keyCardHover")};
   }
 `;
@@ -52,7 +52,7 @@ const ToolBarCard = styled(Card)`
   ${toolBarStyling}
 `;
 
-const StyledTool = styled.div<{ selected?: boolean }>`
+const StyledTool = styled.div<{ $selected?: boolean }>`
   align-items: center;
   display: flex;
   height: 20px;
@@ -61,12 +61,13 @@ const StyledTool = styled.div<{ selected?: boolean }>`
   width: 20px;
 
   * {
-    fill: ${(props) => (props.selected ? "black" : "gray")};
+    fill: ${(props) => (props.$selected ? "black" : "gray")};
   }
 
-  :active {
-  * {
-    fill: darkgray;
+  &:active {
+    * {
+      fill: darkgray;
+    }
   }
 `;
 
@@ -130,7 +131,7 @@ export const Classifai3DControls: React.FC<Classifai3DControlsProps> = (
             {tools.map((tool, index) => {
               const Icon = ToolIcons[index];
               return (
-                <StyledTool selected={tool === activeTool} key={tool}>
+                <StyledTool $selected={tool === activeTool} key={tool}>
                   <Icon
                     onClick={() => {
                       classifai3D.setActiveTool(tool);

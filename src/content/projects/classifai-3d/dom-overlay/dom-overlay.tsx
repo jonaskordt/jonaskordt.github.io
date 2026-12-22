@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createPortal } from "react-dom";
 import styled from "styled-components";
 
 import { ClearIcon } from "../custom-controls";
@@ -7,8 +7,8 @@ import { Classifai3DDomOverlayProps } from "./classifai-3d-dom-overlay.props";
 
 const overlayContainer = document.getElementById("ar-overlay")!;
 
-const OverlayPortal: React.FC = ({ children }) => {
-  return ReactDOM.createPortal(children, overlayContainer);
+const OverlayPortal: React.FC<React.PropsWithChildren> = ({ children }) => {
+  return createPortal(children, overlayContainer);
 };
 
 const Container = styled.div`

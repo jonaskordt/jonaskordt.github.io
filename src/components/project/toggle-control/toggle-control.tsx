@@ -28,13 +28,13 @@ const SwitchContainer = styled.div`
   box-shadow: ${shadow("toggle")};
 `;
 
-const Background = styled.div<{ state: boolean }>`
+const Background = styled.div<{ $state: boolean }>`
   background-color: ${color("green")};
   border-radius: 15px;
   bottom: 0px;
   left: 0px;
   position: absolute;
-  right: ${(props) => (props.state ? "0px" : "20px")};
+  right: ${(props) => (props.$state ? "0px" : "20px")};
   top: 0px;
   transition: right linear 0.15s;
   box-shadow: ${shadow("toggleGreen")};
@@ -64,7 +64,7 @@ export const ToggleControl: React.FC<ToggleControlProps> = (props) => {
     <Container {...rest}>
       <Text>{action}</Text>
       <SwitchContainer onClick={onClick} role="button">
-        <Background state={state}>
+        <Background $state={state}>
           <Knub />
         </Background>
       </SwitchContainer>

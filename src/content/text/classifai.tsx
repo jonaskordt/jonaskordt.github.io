@@ -1,5 +1,5 @@
 import React from "react";
-import YouTube from "react-youtube-embed";
+import { YouTubeEmbed } from "../../components/blog/youtube-embed";
 
 import { CenteredHeading } from "../../components/shared/heading";
 
@@ -20,7 +20,7 @@ export const classifaiBlog = (
       check out our final project presentation.
     </p>
     <div>
-      <YouTube id="Z8s3fdrzI7c" appendSrc="?start=6625&end=7310" />
+      <YouTubeEmbed id="Z8s3fdrzI7c" appendSrc="?start=6625&end=7310" />
     </div>
     <p>
       Classifai introduces an active learning workflow and brings an entirely
@@ -49,7 +49,7 @@ export const classifaiBlog = (
       demo video.
     </p>
     <div>
-      <YouTube id="OfchCyHBAII" appendSrc="?start=2" />
+      <YouTubeEmbed id="OfchCyHBAII" appendSrc="?start=2" />
     </div>
     <p>
       After the bachelor project we have continued to develop Classifai at the

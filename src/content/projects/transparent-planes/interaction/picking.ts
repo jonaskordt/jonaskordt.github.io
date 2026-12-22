@@ -17,7 +17,10 @@ export const getIntersections = (
   objects: THREE.Object3D[],
   camera: THREE.PerspectiveCamera,
 ) => {
-  raycaster.setFromCamera(webGLPosition, camera);
+  raycaster.setFromCamera(
+    new THREE.Vector2(webGLPosition.x, webGLPosition.y),
+    camera,
+  );
   return raycaster.intersectObjects(objects);
 };
 

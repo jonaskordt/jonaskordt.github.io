@@ -1,5 +1,5 @@
 import React from "react";
-import YouTube from "react-youtube-embed";
+import { YouTubeEmbed } from "../../components/blog/youtube-embed";
 
 import { PaperLinks } from "../../components/blog/paper-links";
 import { CitationLink } from "../../components/blog/citation-link";
@@ -46,7 +46,7 @@ export const regionGrowingPaper = (
     </p>
     <SmallCenteredHeading text="Presentation" />
     <div>
-      <YouTube id="isNfZmr5XNw" />
+      <YouTubeEmbed id="isNfZmr5XNw" />
     </div>
   </div>
 );

@@ -87,7 +87,7 @@ const StyledHeading = styled(Heading)`
   flex-shrink: 0;
 `;
 
-const InvisibleCard = styled(Card)<{ isLast?: boolean }>`
+const InvisibleCard = styled(Card)<{ $isLast?: boolean }>`
   box-shadow: none;
   border-radius: 0;
   padding-bottom: 60px;
@@ -99,14 +99,14 @@ const InvisibleCard = styled(Card)<{ isLast?: boolean }>`
     padding-right: 0;
   }
 
-  ${({ isLast }) =>
-    isLast
+  ${({ $isLast }) =>
+    $isLast
       ? ""
       : css`
           border-bottom: solid 1px ${color("border")};
         `}
 
-  :hover {
+  &:hover {
     box-shadow: none;
 
     .image {
@@ -122,7 +122,7 @@ const InvisibleCard = styled(Card)<{ isLast?: boolean }>`
     }
   }
 
-  :active {
+  &:active {
     box-shadow: none;
   }
 `;
@@ -159,15 +159,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = (props) => {
     type === ContentType.Paper
       ? `/papers/${projectId}`
       : type === ContentType.Blog
-      ? `/blogs/${projectId}`
-      : `/projects/${projectId}`;
+        ? `/blogs/${projectId}`
+        : `/projects/${projectId}`;
 
   return (
     <InvisibleCard
       to={isPreview ? undefined : route}
       link={link}
       displaySoonTag={isPreview}
-      isLast={isLast}
+      $isLast={isLast}
       {...rest}
     >
       <Container>
@@ -189,8 +189,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = (props) => {
             type === ContentType.Paper
               ? "Paper"
               : type === ContentType.Blog
-              ? "Blog"
-              : "Project"
+                ? "Blog"
+                : "Project"
           }
         </Type>
       </Container>

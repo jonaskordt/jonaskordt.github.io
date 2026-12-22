@@ -4,10 +4,10 @@ import styled from "styled-components";
 import { ImageProps } from "./image.props";
 import { FlexColumn } from "../../shared";
 
-const StyledImage = styled.img<{ hasSubtitle?: boolean }>`
+const StyledImage = styled.img<{ $hasSubtitle?: boolean }>`
   width: 100%;
   height: auto;
-  margin-bottom: ${(props) => (props.hasSubtitle ? "10px" : "0")};
+  margin-bottom: ${(props) => (props.$hasSubtitle ? "10px" : "0")};
 `;
 
 const Subtitle = styled.p`
@@ -23,7 +23,7 @@ export const Image: React.FC<ImageProps> = (props) => {
   return (
     <FlexColumn>
       <StyledImage
-        hasSubtitle={Boolean(subtitle)}
+        $hasSubtitle={Boolean(subtitle)}
         src={image}
         alt=""
         {...rest}

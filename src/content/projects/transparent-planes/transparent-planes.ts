@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 import { CanvasController } from "../canvas-controler";
 import { animate, forceRender } from "./animation";
@@ -9,6 +9,7 @@ import {
   createMaterials,
   createRenderer,
   createSplitPlanes,
+  createTransparentSort,
 } from "./creators";
 import { removeEventListeners, setUpEventListeners } from "./interaction";
 import {
@@ -50,6 +51,7 @@ export class TransparentPlanes extends CanvasController {
 
     this.renderer = createRenderer(canvas);
     this.camera = createCamera(canvas);
+    this.renderer.setTransparentSort(createTransparentSort(this.camera));
 
     this.materials = createMaterials(this.render);
 
@@ -74,6 +76,7 @@ export class TransparentPlanes extends CanvasController {
   public dispose(): void {
     super.dispose();
     removeEventListeners(this.canvas, this.onMouseMove, this.onScroll);
+    this.cameraControls.dispose();
     this.renderer.setAnimationLoop(null);
     this.renderer.dispose();
   }

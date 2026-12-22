@@ -1,3 +1,3 @@
-export { ReactComponent as XIcon } from "./x.svg";
-export { ReactComponent as MouseIcon } from "./mouse.svg";
-export { ReactComponent as TouchIcon } from "./touch.svg";
+export { default as XIcon } from "./x.svg?react";
+export { default as MouseIcon } from "./mouse.svg?react";
+export { default as TouchIcon } from "./touch.svg?react";

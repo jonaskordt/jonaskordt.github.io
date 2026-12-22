@@ -6,16 +6,16 @@ import { CiatationLinkProps } from "./ciatation-link.props";
 const StyledLink = styled.a`
   color: inherit;
 
-  :link {
+  &:link {
     text-decoration: none;
   }
-  :visited {
+  &:visited {
     text-decoration: none;
   }
-  :hover {
+  &:hover {
     text-decoration: underline;
   }
-  :active {
+  &:active {
     text-decoration: underline;
   }
 `;

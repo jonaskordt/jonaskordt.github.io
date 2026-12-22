@@ -1,5 +1,5 @@
 import React from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import styled from "styled-components";
 
 import { Header, ThinScreen } from "../components";
@@ -37,12 +37,8 @@ const Container = styled.div`
   }
 `;
 
-interface IBlogParams {
-  blogId: string;
-}
-
 export const Blog: React.FC = () => {
-  const { blogId } = useParams<IBlogParams>();
+  const { blogId = "" } = useParams();
   const blog = blogs[blogId] || papers[blogId];
 
   return (

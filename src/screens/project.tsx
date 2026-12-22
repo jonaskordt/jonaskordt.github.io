@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import styled, { css } from "styled-components";
 
 import {
@@ -58,9 +58,9 @@ const Grid = styled.div`
   }
 `;
 
-const CanvasContainer = styled.div<{ fullScreen?: boolean }>`
+const CanvasContainer = styled.div<{ $fullScreen?: boolean }>`
   ${(props) =>
-    props.fullScreen
+    props.$fullScreen
       ? css`
           background-color: ${color("background")};
           height: 100vh;
@@ -85,7 +85,7 @@ const CanvasContainer = styled.div<{ fullScreen?: boolean }>`
           }
         `}
 
-  :focus {
+  &:focus {
     outline: none;
   }
 `;
@@ -148,14 +148,10 @@ export const ProjectSummary = styled.p`
   }
 `;
 
-interface IProjectParams {
-  projectId: string;
-}
-
 let canvasController: CanvasController | undefined;
 
 export const Project: React.FC = () => {
-  const { projectId } = useParams<IProjectParams>();
+  const { projectId = "" } = useParams();
   const project = projects[projectId];
   const CustomControls = customControls[projectId];
 
@@ -236,8 +232,13 @@ export const Project: React.FC = () => {
           <Container>
             <CenteredHeading text={project.name} />
             <Grid>
-              <CanvasContainer fullScreen={fullScreen}>
-                <WebGLCanvas ref={canvasRef} border={!noCanvasBorder} />
+              <CanvasContainer $fullScreen={fullScreen}>
+                {/* The key prevents projects from sharing a WebGL context. */}
+                <WebGLCanvas
+                  key={projectId}
+                  ref={canvasRef}
+                  border={!noCanvasBorder}
+                />
                 {projectId === "classifai3D" && (
                   <CrosshairPointer id="crosshairPointer">
                     <CrosshairIcon />

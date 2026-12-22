@@ -11,7 +11,7 @@ export const voxelCount: Voxel = {
 
 // in meters
 export const voxelDimensions: Voxel = {
-  // eslint-disable-next-line @typescript-eslint/no-loss-of-precision
+  // eslint-disable-next-line no-loss-of-precision
   x: 0.0009999985694885254,
   y: 0.001,
   z: 0.001,

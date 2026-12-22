@@ -6,9 +6,9 @@ import { color, mediaQuery } from "../../../theme";
 import { FlexColumn, Heading } from "../../shared";
 import { CVEntryProps } from "./cv-entry.props";
 
-const Container = styled.div<{ isActive: boolean }>`
+const Container = styled.div<{ $isActive: boolean }>`
   background-color: ${(props) =>
-    color(props.isActive ? "blue" : "cvBackground")};
+    color(props.$isActive ? "blue" : "cvBackground")};
   border-radius: 10px;
   display: flex;
   padding: 10px;
@@ -43,26 +43,26 @@ const StyledHeading = styled(Heading)`
   margin-bottom: 0;
 `;
 
-const OrganizationLink = styled.a<{ hasLink?: boolean }>`
+const OrganizationLink = styled.a<{ $hasLink?: boolean }>`
   font-size: 20px;
   font-style: italic;
   padding: 5px 0px;
   color: inherit;
 
-  :link {
+  &:link {
     text-decoration: none;
   }
 
-  :visited {
+  &:visited {
     text-decoration: none;
   }
 
-  :hover {
-    text-decoration: ${(props) => (props.hasLink ? "underline" : "none")};
+  &:hover {
+    text-decoration: ${(props) => (props.$hasLink ? "underline" : "none")};
   }
 
-  :active {
-    text-decoration: ${(props) => (props.hasLink ? "underline" : "none")};
+  &:active {
+    text-decoration: ${(props) => (props.$hasLink ? "underline" : "none")};
   }
 `;
 
@@ -86,7 +86,7 @@ export const CVEntry: React.FC<CVEntryProps> = (props) => {
   } = props;
 
   return (
-    <Container isActive={!end} {...rest}>
+    <Container $isActive={!end} {...rest}>
       <DateContainer>
         <DateText>{formatDate(start, noDay, noMonth)} -</DateText>
         <DateText>{end ? formatDate(end, noDay, noMonth) : "present"}</DateText>
@@ -97,7 +97,7 @@ export const CVEntry: React.FC<CVEntryProps> = (props) => {
           href={organizationLink}
           target="_blank"
           rel="noopener noreferrer"
-          hasLink={Boolean(organizationLink)}
+          $hasLink={Boolean(organizationLink)}
         >
           {organization}
         </OrganizationLink>

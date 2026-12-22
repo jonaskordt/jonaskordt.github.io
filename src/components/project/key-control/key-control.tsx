@@ -27,10 +27,10 @@ const KeyCard = styled(Card)`
   border-radius: 10px;
   padding: 5px 10px;
 
-  :hover {
+  &:hover {
     box-shadow: ${shadow("keyCardHover")};
   }
-  :active {
+  &:active {
     box-shadow: ${shadow("keyCardActive")};
   }
 `;

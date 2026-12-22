@@ -1,10 +1,15 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 import { CanvasController } from "../canvas-controler";
+import { createWebGLRenderer, legacyIntensity } from "../three-setup";
 import { animationControls } from "./animation.controls";
 import { cubeMap } from "./cubeMap";
 import { RotatingMesh } from "./rotating-mesh";
+
+// A decay of 0 keeps the intensity independent of the distance.
+const createSpotLight = () =>
+  new THREE.SpotLight(0xffffff, legacyIntensity(1), 0, Math.PI / 3, 0, 0);
 
 export class Animation extends CanvasController {
   private renderer: THREE.WebGLRenderer;
@@ -22,16 +27,17 @@ export class Animation extends CanvasController {
 
     this.controls = animationControls;
 
-    this.renderer = new THREE.WebGLRenderer({
+    this.renderer = createWebGLRenderer({
       canvas,
       antialias: true,
     });
-    this.renderer.setPixelRatio(window.devicePixelRatio);
 
-    this.scene.background = new THREE.CubeTextureLoader().load(
+    const cubeTexture = new THREE.CubeTextureLoader().load(
       cubeMap,
       this.startAnimation,
     );
+    cubeTexture.colorSpace = THREE.NoColorSpace;
+    this.scene.background = cubeTexture;
 
     this.camera = new THREE.PerspectiveCamera(
       30,
@@ -51,7 +57,7 @@ export class Animation extends CanvasController {
       emissive: "#886633",
       specular: "#aaaaaa",
       reflectivity: 0.9,
-      envMap: this.scene.background,
+      envMap: cubeTexture,
     });
 
     for (let i = 0; i < 11; i++) {
@@ -63,17 +69,24 @@ export class Animation extends CanvasController {
     }
     this.scene.add(...this.toruses);
 
-    this.scene.add(new THREE.AmbientLight("white", 0.1));
+    this.scene.add(new THREE.AmbientLight("white", legacyIntensity(0.1)));
 
-    let spotLight = new THREE.SpotLight(0xffffff, 1);
+    let spotLight = createSpotLight();
     spotLight.position.set(2, 17, 84);
     this.scene.add(spotLight);
-    spotLight = new THREE.SpotLight(0xffffff, 1);
+    spotLight = createSpotLight();
     spotLight.position.set(-74, 17, -41);
     this.scene.add(spotLight);
-    spotLight = new THREE.SpotLight(0xffffff, 1);
+    spotLight = createSpotLight();
     spotLight.position.set(74, 17, -41);
     this.scene.add(spotLight);
+  }
+
+  public dispose(): void {
+    super.dispose();
+    this.cameraControls.dispose();
+    this.renderer.setAnimationLoop(null);
+    this.renderer.dispose();
   }
 
   protected resizeCanvas(): void {
@@ -87,6 +100,8 @@ export class Animation extends CanvasController {
   }
 
   private startAnimation = () => {
+    if (this.disposed) return;
+
     this.render();
     this.animationStartTime = performance.now();
     this.renderer.setAnimationLoop(this.animate);

@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import styled from "styled-components";
 
 import { FlexColumn } from "../flex";
@@ -23,13 +23,13 @@ const Container = styled(FlexColumn)`
     padding: 10px;
   }
 
-  :hover {
+  &:hover {
     box-shadow: ${border("hover")};
   }
-  :active {
+  &:active {
     box-shadow: ${border("active")};
   }
-  :visited {
+  &:visited {
     color: unset;
   }
 `;
@@ -61,21 +61,19 @@ const SoonTag = styled.p`
 export const Card: React.FC<CardProps> = (props) => {
   const { children, to, link, clickCallback, displaySoonTag, ...rest } = props;
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const clickHandler = useCallback(() => {
     if (to) {
-      history.push(to);
+      void navigate(to);
       window.scrollTo(0, 0);
     }
-  }, [history, to]);
+  }, [navigate, to]);
 
   return (
     <Container
       {...rest}
-      as={link && "a"}
-      href={link}
-      target={link && "_blank"}
+      {...(link ? { as: "a", href: link, target: "_blank" } : {})}
       onClick={link ? undefined : clickCallback || clickHandler}
       role="link"
     >

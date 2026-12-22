@@ -1,7 +1,8 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 import { CanvasController } from "../canvas-controler";
+import { createWebGLRenderer } from "../three-setup";
 import { sphereDotsControls } from "./sphere-dots.controls";
 import { SubdividedOctahedron } from "./subdivided-octahedron";
 
@@ -22,12 +23,11 @@ export class SphereDots extends CanvasController {
 
     this.controls = sphereDotsControls(this);
 
-    this.renderer = new THREE.WebGLRenderer({
+    this.renderer = createWebGLRenderer({
       canvas,
       antialias: true,
       alpha: true,
     });
-    this.renderer.setPixelRatio(window.devicePixelRatio);
 
     this.camera = new THREE.PerspectiveCamera(
       30,
@@ -50,6 +50,13 @@ export class SphereDots extends CanvasController {
     this.setPointAmount(2048);
 
     this.renderer.setAnimationLoop(this.animate);
+  }
+
+  public dispose(): void {
+    super.dispose();
+    this.cameraControls.dispose();
+    this.renderer.setAnimationLoop(null);
+    this.renderer.dispose();
   }
 
   protected resizeCanvas(): void {
