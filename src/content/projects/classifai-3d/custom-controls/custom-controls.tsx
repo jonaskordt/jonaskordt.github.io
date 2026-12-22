@@ -93,22 +93,25 @@ export const Classifai3DControls: React.FC<Classifai3DControlsProps> = (
   }, [setARAvailable]);
 
   useEffect(() => {
-    if (classifai3D) {
-      document.addEventListener("keydown", (event: KeyboardEvent) => {
-        switch (event.key.toLowerCase()) {
-          case "e":
-            setActiveTool(Tool.Eraser);
-            classifai3D.setActiveTool(Tool.Eraser);
-            break;
-          case "q":
-            setActiveTool(Tool.Selection);
-            classifai3D.setActiveTool(Tool.Selection);
-            break;
-          default:
-            break;
-        }
-      });
-    }
+    if (!classifai3D) return undefined;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      switch (event.key.toLowerCase()) {
+        case "e":
+          setActiveTool(Tool.Eraser);
+          classifai3D.setActiveTool(Tool.Eraser);
+          break;
+        case "q":
+          setActiveTool(Tool.Selection);
+          classifai3D.setActiveTool(Tool.Selection);
+          break;
+        default:
+          break;
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [setActiveTool, classifai3D]);
 
   return (
