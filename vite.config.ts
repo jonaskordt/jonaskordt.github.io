@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react(), svgr()],
   server: { port: 3000, open: true },
-  // `pnpm run deploy` publishes this folder.
+  // The CI workflow publishes this folder.
   build: { outDir: "build" },
   test: { globals: true },
 });
