@@ -76,6 +76,7 @@ export class TransparentPlanes extends CanvasController {
   public dispose(): void {
     super.dispose();
     removeEventListeners(this.canvas, this.onMouseMove, this.onScroll);
+    this.cameraControls.dispose();
     this.renderer.setAnimationLoop(null);
     this.renderer.dispose();
   }
