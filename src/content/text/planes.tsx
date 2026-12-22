@@ -1,5 +1,5 @@
 import React from "react";
-import { ProjectSummary } from "../../screens/project";
+import { ProjectSummary } from "../../components/project/project-summary";
 
 export const planesSummary = (
   <ProjectSummary>

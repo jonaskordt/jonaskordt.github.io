@@ -9,14 +9,15 @@ import {
   FullHeightScreen,
   CenteredHeading,
 } from "../components";
+import { projects } from "../content";
 import {
+  canvasControllers,
   customControls,
-  projects,
   Classifai3D,
   Classifai3DDomOverlay,
   CrosshairIcon,
   CanvasController,
-} from "../content";
+} from "../content/projects";
 import { noControls } from "../lib";
 import { color, mediaQuery, XIcon } from "../theme";
 
@@ -131,28 +132,12 @@ const ControlsContainer = styled.div`
   }
 `;
 
-export const ProjectSummary = styled.p`
-  font-size: 20px;
-  grid-area: 2 / 2 / span 1 / span 1;
-  line-height: 30px;
-  min-height: 0;
-  overflow: hidden;
-  text-align: justify;
-
-  ${mediaQuery("mediumScreens")} {
-    grid-area: 2 / 1 / span 1 / span 2;
-  }
-
-  ${mediaQuery("hugeScreens")} {
-    margin-right: 350px;
-  }
-`;
-
 let canvasController: CanvasController | undefined;
 
 export const Project: React.FC = () => {
   const { projectId = "" } = useParams();
   const project = projects[projectId];
+  const ProjectCanvasController = canvasControllers[projectId];
   const CustomControls = customControls[projectId];
 
   /* Canvas Controller */
@@ -169,8 +154,8 @@ export const Project: React.FC = () => {
   }, [forceUpdateHelper]);
 
   useEffect(() => {
-    if (canvasRef.current && project?.CanvasController) {
-      canvasController = new project.CanvasController(
+    if (canvasRef.current && ProjectCanvasController) {
+      canvasController = new ProjectCanvasController(
         canvasRef.current,
         forceUpdate,
       );
@@ -180,7 +165,7 @@ export const Project: React.FC = () => {
     return () => {
       canvasController?.dispose();
     };
-  }, [project, forceUpdate]);
+  }, [ProjectCanvasController, forceUpdate]);
 
   /* Canvas Controller End */
 

@@ -13,13 +13,6 @@ import {
   masterThesisImage,
 } from "./images";
 import {
-  Animation,
-  Classifai3D,
-  Classifai3DControls,
-  SphereDots,
-  TransparentPlanes,
-} from "./projects";
-import {
   animationQuickSummary,
   animationSummary,
   bachelorThesisBlog,
@@ -94,7 +87,6 @@ export const projects: { [id: string]: IProject } = {
   planes: {
     name: "Intersecting Transparent Planes",
     shortName: "Planes",
-    CanvasController: TransparentPlanes,
     summary: planesSummary,
     quickSummary: planesQuickSummary,
     isPreview: false,
@@ -111,7 +103,6 @@ export const projects: { [id: string]: IProject } = {
   classifai3D: {
     name: "Classifai's 3D Toolkit",
     shortName: "Classifai 3D",
-    CanvasController: Classifai3D,
     summary: classifai3DSummary,
     quickSummary: classifai3DQuickSummary,
     isPreview: false,
@@ -120,7 +111,6 @@ export const projects: { [id: string]: IProject } = {
   animation: {
     name: "Animated Gold",
     shortName: "Animated Gold",
-    CanvasController: Animation,
     summary: animationSummary,
     quickSummary: animationQuickSummary,
     isPreview: false,
@@ -129,7 +119,6 @@ export const projects: { [id: string]: IProject } = {
   sphereDots: {
     name: "Evenly Distributed Points on a Sphere",
     shortName: "Sphere Points",
-    CanvasController: SphereDots,
     summary: sphereDotsSummary,
     quickSummary: sphereDotsQuickSummary,
     isPreview: false,
@@ -154,11 +143,6 @@ export const papers: { [id: string]: IPaper } = {
     img: activeLearningImage,
     content: activeLearningPaper,
   },
-};
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const customControls: { [id: string]: React.FC<any> } = {
-  classifai3D: Classifai3DControls,
 };
 
 export const homeOrder: { type: ContentType; id: string; link?: string }[] = [
