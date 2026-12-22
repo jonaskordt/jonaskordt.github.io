@@ -12,7 +12,7 @@ This project uses [pnpm](https://pnpm.io) and [Vite](https://vite.dev). Install 
 
 ### `pnpm install`
 
-The supported Node.js versions are listed under `engines` in the `package.json`.
+The supported Node.js versions are listed under `engines` in the `package.json`. With [nvm](https://github.com/nvm-sh/nvm), `nvm install` selects the recommended one.
 
 ## Available Scripts
 
