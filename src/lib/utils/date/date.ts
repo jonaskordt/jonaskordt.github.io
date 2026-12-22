@@ -21,7 +21,6 @@ export const formatDate: (
   noDay?: boolean,
   noMonth?: boolean,
 ) => string = (d: Date, noDay = false, noMonth = false) =>
-  // eslint-disable-next-line no-nested-ternary
   noDay
     ? noMonth
       ? d.getFullYear().toString()

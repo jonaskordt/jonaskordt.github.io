@@ -18,7 +18,6 @@ export const convertPositionToWebGLPosition = (
   };
 };
 
-// eslint-disable-next-line consistent-return
 export const getPlaneAxes = (viewType: ViewType) => {
   switch (viewType) {
     case ViewType.Transverse:

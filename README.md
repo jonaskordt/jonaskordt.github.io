@@ -38,7 +38,6 @@ Lints the code with ESLint. This also runs for all staged files before each comm
 Checks the types and builds the app for production to the `build` folder.<br />
 The build is minified and the filenames include the hashes.
 
-### `pnpm run deploy`
+## Deployment
 
-Builds the app and publishes it to GitHub Pages.<br />
-**Note:** The `run` is required, as `pnpm deploy` is a different command that is built into pnpm.
+Every push to `master` that passes all checks is published to GitHub Pages by the [CI workflow](.github/workflows/ci.yml). It can also be started manually in the Actions tab.

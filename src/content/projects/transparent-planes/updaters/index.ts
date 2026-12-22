@@ -14,7 +14,6 @@ export const updateDefaultOpacity = (
 ) => {
   if (state) {
     planes.flat().forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 0;
     });
   } else {
@@ -57,7 +56,6 @@ export const updateTextureState = (
 
   planes.forEach((plane, index) => {
     plane.forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.material = materials[index][materialIndex];
     });
   });

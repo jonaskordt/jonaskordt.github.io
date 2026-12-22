@@ -96,7 +96,6 @@ export const Home: React.FC = () => {
         <ProjectContainer>
           {homeOrder.map((c, index) => {
             const content: IContent =
-              // eslint-disable-next-line no-nested-ternary
               c.type === ContentType.Paper
                 ? papers[c.id]
                 : c.type === ContentType.Blog

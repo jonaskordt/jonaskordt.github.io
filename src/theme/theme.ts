@@ -20,6 +20,7 @@ export const theme = {
     foreground: "black",
     imgBackground: "#edf2f4",
     border: borderColor,
+    focus: "#777777",
     cvBackground: "#c6cbd4",
     controlBackground: "#dde0e6",
     red: "#cb9ca1",

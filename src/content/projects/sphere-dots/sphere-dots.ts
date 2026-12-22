@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-import { CanvasController } from "../canvas-controler";
+import { CanvasController } from "../canvas-controller";
 import { createWebGLRenderer } from "../three-setup";
 import { sphereDotsControls } from "./sphere-dots.controls";
 import { SubdividedOctahedron } from "./subdivided-octahedron";
@@ -18,8 +18,11 @@ export class SphereDots extends CanvasController {
 
   private renderDirty = true;
 
-  constructor(canvas: HTMLCanvasElement, updateUI: () => void) {
-    super(canvas, updateUI);
+  constructor(
+    canvas: HTMLCanvasElement,
+    onArActiveChange: (arActive: boolean) => void,
+  ) {
+    super(canvas, onArActiveChange);
 
     this.controls = sphereDotsControls(this);
 

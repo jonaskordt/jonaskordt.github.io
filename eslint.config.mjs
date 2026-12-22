@@ -7,7 +7,6 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   { ignores: ["build", "eslint.config.mjs"] },
-  { linterOptions: { reportUnusedDisableDirectives: "off" } },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     extends: [tseslint.configs.recommendedTypeChecked, prettierRecommended],

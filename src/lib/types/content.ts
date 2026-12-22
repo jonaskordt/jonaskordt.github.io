@@ -1,7 +1,5 @@
 import { JSX } from "react";
 
-import { CanvasController } from "../../content";
-
 export interface IContent {
   name: string;
   shortName: string;
@@ -15,7 +13,6 @@ export interface IBlog extends IContent {
 }
 
 export interface IProject extends IContent {
-  CanvasController?: typeof CanvasController;
   summary?: JSX.Element;
 }
 

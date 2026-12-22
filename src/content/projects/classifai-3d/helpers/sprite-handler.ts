@@ -86,7 +86,6 @@ export class SpriteHandler {
       sprite.forEach((spritePart) => {
         spritePart.scale.set(width / 2, height / 2, 1);
 
-        // eslint-disable-next-line no-param-reassign
         spritePart.userData.viewType = viewType;
 
         if (viewType === ViewType.Sagittal) {
@@ -112,7 +111,6 @@ export class SpriteHandler {
 
   public setOpacity = (opacity: number) => {
     this.materials.forEach((material) => {
-      // eslint-disable-next-line no-param-reassign
       material.uniforms.opacity.value = opacity;
     });
 
@@ -121,7 +119,6 @@ export class SpriteHandler {
 
   public setContrast = (contrast: number) => {
     this.materials.forEach((material) => {
-      // eslint-disable-next-line no-param-reassign
       material.uniforms.contrast.value = contrast;
     });
 
@@ -130,7 +127,6 @@ export class SpriteHandler {
 
   public setBrightness = (brightness: number) => {
     this.materials.forEach((material) => {
-      // eslint-disable-next-line no-param-reassign
       material.uniforms.brightness.value = brightness;
     });
 
@@ -146,13 +142,10 @@ export class SpriteHandler {
     this.selectedVoxel = voxel;
 
     this.materials.forEach((material) => {
-      // eslint-disable-next-line no-param-reassign
       (material.uniforms as unknown as SpriteUniforms).activeSlices.value[0] =
         voxel.x;
-      // eslint-disable-next-line no-param-reassign
       (material.uniforms as unknown as SpriteUniforms).activeSlices.value[1] =
         voxel.y;
-      // eslint-disable-next-line no-param-reassign
       (material.uniforms as unknown as SpriteUniforms).activeSlices.value[2] =
         voxel.z;
     });
@@ -200,16 +193,13 @@ export class SpriteHandler {
     const renderOrder2 = cameraOctant;
 
     this.spriteParts.forEach((spritePart) => {
-      // eslint-disable-next-line no-param-reassign
       spritePart.renderOrder = 1;
     });
 
     getOctantPlanes(renderOrder0, this.sprites)?.forEach((spritePart) => {
-      // eslint-disable-next-line no-param-reassign
       spritePart.renderOrder = 0;
     });
     getOctantPlanes(renderOrder2, this.sprites)?.forEach((spritePart) => {
-      // eslint-disable-next-line no-param-reassign
       spritePart.renderOrder = 2;
     });
 

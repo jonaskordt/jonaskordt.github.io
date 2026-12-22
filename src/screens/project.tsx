@@ -9,14 +9,15 @@ import {
   FullHeightScreen,
   CenteredHeading,
 } from "../components";
+import { projects } from "../content";
 import {
+  canvasControllers,
   customControls,
-  projects,
   Classifai3D,
   Classifai3DDomOverlay,
   CrosshairIcon,
   CanvasController,
-} from "../content";
+} from "../content/projects";
 import { noControls } from "../lib";
 import { color, mediaQuery, XIcon } from "../theme";
 
@@ -131,56 +132,34 @@ const ControlsContainer = styled.div`
   }
 `;
 
-export const ProjectSummary = styled.p`
-  font-size: 20px;
-  grid-area: 2 / 2 / span 1 / span 1;
-  line-height: 30px;
-  min-height: 0;
-  overflow: hidden;
-  text-align: justify;
-
-  ${mediaQuery("mediumScreens")} {
-    grid-area: 2 / 1 / span 1 / span 2;
-  }
-
-  ${mediaQuery("hugeScreens")} {
-    margin-right: 350px;
-  }
-`;
-
-let canvasController: CanvasController | undefined;
-
 export const Project: React.FC = () => {
   const { projectId = "" } = useParams();
   const project = projects[projectId];
+  const ProjectCanvasController = canvasControllers[projectId];
   const CustomControls = customControls[projectId];
 
   /* Canvas Controller */
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Since canvasController is volatile state we trick React to force
-  // an update once the effect has created it by assigning a new object
-  // as state through forceUpdate
-  const [, forceUpdateHelper] = useState({});
-  const forceUpdate = useCallback(() => {
-    // Here we asign the new object to force the update
-    forceUpdateHelper({});
-  }, [forceUpdateHelper]);
+  const [canvasController, setCanvasController] = useState<CanvasController>();
+  const [arActive, setArActive] = useState(false);
 
   useEffect(() => {
-    if (canvasRef.current && project?.CanvasController) {
-      canvasController = new project.CanvasController(
-        canvasRef.current,
-        forceUpdate,
-      );
+    if (!canvasRef.current || !ProjectCanvasController) return undefined;
 
-      forceUpdate();
-    }
+    const controller = new ProjectCanvasController(
+      canvasRef.current,
+      setArActive,
+    );
+    setCanvasController(controller);
+
     return () => {
-      canvasController?.dispose();
+      controller.dispose();
+      setCanvasController(undefined);
+      setArActive(false);
     };
-  }, [project, forceUpdate]);
+  }, [ProjectCanvasController]);
 
   /* Canvas Controller End */
 
@@ -216,14 +195,6 @@ export const Project: React.FC = () => {
 
   /* Custom Controls End */
 
-  /* Canvas Border */
-
-  const noCanvasBorder =
-    fullScreen ||
-    (canvasController instanceof Classifai3D && canvasController.arActive);
-
-  /* Canvas Border End */
-
   return (
     <FullHeightScreen>
       <Header thin />
@@ -237,7 +208,7 @@ export const Project: React.FC = () => {
                 <WebGLCanvas
                   key={projectId}
                   ref={canvasRef}
-                  border={!noCanvasBorder}
+                  border={!fullScreen && !arActive}
                 />
                 {projectId === "classifai3D" && (
                   <CrosshairPointer id="crosshairPointer">
@@ -267,10 +238,8 @@ export const Project: React.FC = () => {
               {project.summary}
             </Grid>
           </Container>
-          {projectId === "classifai3D" && canvasController && (
-            <Classifai3DDomOverlay
-              classifai3D={canvasController as Classifai3D}
-            />
+          {canvasController instanceof Classifai3D && (
+            <Classifai3DDomOverlay classifai3D={canvasController} />
           )}
         </>
       ) : (

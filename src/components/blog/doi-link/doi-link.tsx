@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React from "react";
 import styled from "styled-components";
 
 import { DoiLinkProps } from "./doi-link.props";
@@ -34,12 +34,8 @@ const StyledText = styled.p`
 export const DoiLink: React.FC<DoiLinkProps> = (props) => {
   const { doi, ...rest } = props;
 
-  const doiLink = useCallback(() => {
-    window.location.href = `https://doi.org/${doi}`;
-  }, [doi]);
-
   return (
-    <StyledCard {...rest} clickCallback={doiLink}>
+    <StyledCard {...rest} link={`https://doi.org/${doi}`} target="_self">
       <StyledText>DOI</StyledText>
     </StyledCard>
   );

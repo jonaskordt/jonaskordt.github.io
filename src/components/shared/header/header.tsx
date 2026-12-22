@@ -1,5 +1,5 @@
-import React, { useCallback } from "react";
-import { useLocation, useNavigate } from "react-router";
+import React from "react";
+import { Link } from "react-router";
 import styled from "styled-components";
 import { color, mediaQuery } from "../../../theme";
 
@@ -34,7 +34,19 @@ const NameContainer = styled(ContentContainer)`
   flex-grow: 1;
   flex-shrink: 0;
   width: 280px;
-  cursor: pointer;
+`;
+
+const NameLink = styled(Link)`
+  border-radius: 10px;
+  color: unset;
+  display: block;
+  text-decoration: none;
+  width: fit-content;
+
+  &:focus-visible {
+    outline: 2px solid ${color("focus")};
+    outline-offset: 5px;
+  }
 `;
 
 const PortraitContainer = styled(ContentContainer)`
@@ -49,21 +61,16 @@ const PortraitContainer = styled(ContentContainer)`
 
 export const Header: React.FC<HeaderProps> = (props) => {
   const { thin = false, ...rest } = props;
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-
-  const clickHandler = useCallback(() => {
-    // Do not add another history entry when already on the home page.
-    void navigate("/", { replace: pathname === "/" });
-  }, [navigate, pathname]);
 
   return (
     <Container {...rest}>
       <PortraitContainer>
         <Portrait small={thin} />
       </PortraitContainer>
-      <NameContainer onClick={clickHandler} role="link">
-        <Name />
+      <NameContainer>
+        <NameLink to="/">
+          <Name />
+        </NameLink>
       </NameContainer>
     </Container>
   );

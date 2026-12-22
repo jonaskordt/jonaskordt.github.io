@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-import { CanvasController } from "../canvas-controler";
+import { CanvasController } from "../canvas-controller";
 import { animate, forceRender } from "./animation";
 import {
   createCamera,
@@ -44,8 +44,11 @@ export class TransparentPlanes extends CanvasController {
 
   private renderDirty = true;
 
-  constructor(canvas: HTMLCanvasElement, updateUI: () => void) {
-    super(canvas, updateUI);
+  constructor(
+    canvas: HTMLCanvasElement,
+    onArActiveChange: (arActive: boolean) => void,
+  ) {
+    super(canvas, onArActiveChange);
 
     this.controls = transparentPlanesControls(this);
 
@@ -181,17 +184,14 @@ export class TransparentPlanes extends CanvasController {
     const renderLastOctant = cameraOctant;
 
     this.planes.flat().forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 1;
     });
 
     getOctantPlanes(renderFirstOctant, this.planes).forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 0;
     });
 
     getOctantPlanes(renderLastOctant, this.planes).forEach((planePart) => {
-      // eslint-disable-next-line no-param-reassign
       planePart.renderOrder = 2;
     });
   };

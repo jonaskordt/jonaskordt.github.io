@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-import { CanvasController } from "../canvas-controler";
+import { CanvasController } from "../canvas-controller";
 import { createWebGLRenderer, legacyIntensity } from "../three-setup";
 import { animationControls } from "./animation.controls";
 import { cubeMap } from "./cubeMap";
@@ -22,8 +22,11 @@ export class Animation extends CanvasController {
 
   private animationStartTime = 0;
 
-  constructor(canvas: HTMLCanvasElement, updateUI: () => void) {
-    super(canvas, updateUI);
+  constructor(
+    canvas: HTMLCanvasElement,
+    onArActiveChange: (arActive: boolean) => void,
+  ) {
+    super(canvas, onArActiveChange);
 
     this.controls = animationControls;
 

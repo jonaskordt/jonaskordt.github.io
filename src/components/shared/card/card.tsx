@@ -1,5 +1,5 @@
-import React, { useCallback } from "react";
-import { useNavigate } from "react-router";
+import React from "react";
+import { Link } from "react-router";
 import styled from "styled-components";
 
 import { FlexColumn } from "../flex";
@@ -28,6 +28,9 @@ const Container = styled(FlexColumn)`
   }
   &:active {
     box-shadow: ${border("active")};
+  }
+  &:focus-visible {
+    outline: 2px solid ${color("focus")};
   }
   &:visited {
     color: unset;
@@ -59,26 +62,46 @@ const SoonTag = styled.p`
 `;
 
 export const Card: React.FC<CardProps> = (props) => {
-  const { children, to, link, clickCallback, displaySoonTag, ...rest } = props;
+  const {
+    children,
+    to,
+    link,
+    target = "_blank",
+    clickCallback,
+    displaySoonTag,
+    ...rest
+  } = props;
 
-  const navigate = useNavigate();
+  const content = (
+    <>
+      {displaySoonTag && <SoonTag>Soon</SoonTag>}
+      {children}
+    </>
+  );
 
-  const clickHandler = useCallback(() => {
-    if (to) {
-      void navigate(to);
-      window.scrollTo(0, 0);
-    }
-  }, [navigate, to]);
+  if (link) {
+    return (
+      <Container {...rest} as="a" href={link} target={target}>
+        {content}
+      </Container>
+    );
+  }
+
+  if (to) {
+    return (
+      <Container {...rest} as={Link} to={to}>
+        {content}
+      </Container>
+    );
+  }
 
   return (
     <Container
       {...rest}
-      {...(link ? { as: "a", href: link, target: "_blank" } : {})}
-      onClick={link ? undefined : clickCallback || clickHandler}
-      role="link"
+      onClick={clickCallback}
+      role={clickCallback && "button"}
     >
-      {displaySoonTag && <SoonTag>Soon</SoonTag>}
-      {children}
+      {content}
     </Container>
   );
 };

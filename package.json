@@ -26,8 +26,6 @@
     "lint": "pnpm run \"/^lint:/\"",
     "lint:js": "eslint .",
     "compile": "tsc --noEmit -p . --pretty",
-    "predeploy": "pnpm build",
-    "deploy": "gh-pages -d build",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -45,7 +43,6 @@
     "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",

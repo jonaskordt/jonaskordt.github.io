@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React from "react";
 import styled from "styled-components";
 
 import { PdfLinkProps } from "./pdf-link.props";
@@ -32,20 +32,14 @@ const StyledText = styled.p`
 `;
 
 export const PdfLink: React.FC<PdfLinkProps> = (props) => {
-  const { pdfName, link: url, ...rest } = props;
-
-  const link = useCallback(() => {
-    if (pdfName) {
-      window.location.href = `${`${
-        window.location.href.split("#")[0]
-      }pdf/${pdfName}`}.pdf`;
-    } else if (url) {
-      window.location.href = url;
-    }
-  }, [pdfName, url]);
+  const { pdfName, link, ...rest } = props;
 
   return (
-    <StyledCard {...rest} clickCallback={link}>
+    <StyledCard
+      {...rest}
+      link={pdfName ? `/pdf/${pdfName}.pdf` : link}
+      target="_self"
+    >
       <StyledText>PDF</StyledText>
     </StyledCard>
   );

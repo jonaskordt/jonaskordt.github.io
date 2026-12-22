@@ -27,7 +27,7 @@ const Track = styled.div`
   transition: box-shadow linear 0.1s;
   box-shadow: ${shadow("slider")};
 
-  hover: {
+  &:hover {
     box-shadow: ${shadow("sliderHover")};
   }
 `;
