@@ -5,6 +5,7 @@ export const volunteering: CVEntryData[] = [
     heading: "Table-Tennis Coach",
     organization: "TuS Lichterfelde Berlin e.V.",
     start: new Date(2013, 9),
+    end: new Date(2025, 0),
     organizationLink: "https://tt.tusli.de",
     details: ["licensed coach since 2020"],
   },
