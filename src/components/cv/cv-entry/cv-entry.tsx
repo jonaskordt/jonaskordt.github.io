@@ -10,7 +10,7 @@ const dateColumnWidth = "155px";
 
 const Container = styled.div<{ $isActive: boolean }>`
   background-color: ${(props) =>
-    color(props.$isActive ? "blue" : "cvBackground")};
+    color(props.$isActive ? "cvActiveBackground" : "cvBackground")};
   border-radius: 10px;
   position: relative;
 `;
