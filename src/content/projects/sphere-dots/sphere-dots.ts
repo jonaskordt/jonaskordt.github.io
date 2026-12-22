@@ -18,8 +18,11 @@ export class SphereDots extends CanvasController {
 
   private renderDirty = true;
 
-  constructor(canvas: HTMLCanvasElement, updateUI: () => void) {
-    super(canvas, updateUI);
+  constructor(
+    canvas: HTMLCanvasElement,
+    onArActiveChange: (arActive: boolean) => void,
+  ) {
+    super(canvas, onArActiveChange);
 
     this.controls = sphereDotsControls(this);
 

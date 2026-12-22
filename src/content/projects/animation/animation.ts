@@ -22,8 +22,11 @@ export class Animation extends CanvasController {
 
   private animationStartTime = 0;
 
-  constructor(canvas: HTMLCanvasElement, updateUI: () => void) {
-    super(canvas, updateUI);
+  constructor(
+    canvas: HTMLCanvasElement,
+    onArActiveChange: (arActive: boolean) => void,
+  ) {
+    super(canvas, onArActiveChange);
 
     this.controls = animationControls;
 

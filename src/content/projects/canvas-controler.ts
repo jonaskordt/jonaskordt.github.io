@@ -11,7 +11,7 @@ export class CanvasController {
 
   constructor(
     protected canvas: HTMLCanvasElement,
-    protected updateUI: () => void,
+    protected onArActiveChange: (arActive: boolean) => void,
   ) {
     this.resizeSensor = new ResizeSensor(canvas.parentElement!, () =>
       this.resizeCanvas(),

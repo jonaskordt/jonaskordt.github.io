@@ -73,8 +73,11 @@ export class Classifai3D extends CanvasController {
   private canvasContainer: HTMLDivElement;
   private domOverlay: HTMLElement;
 
-  constructor(canvas: HTMLCanvasElement, updateUI: () => void) {
-    super(canvas, updateUI);
+  constructor(
+    canvas: HTMLCanvasElement,
+    onArActiveChange: (arActive: boolean) => void,
+  ) {
+    super(canvas, onArActiveChange);
     this.canvasContainer = canvas.parentElement! as HTMLDivElement;
     this.domOverlay = document.getElementById("ar-overlay")!;
 
@@ -245,7 +248,7 @@ export class Classifai3D extends CanvasController {
 
         this.meshGroup.visible = false;
 
-        this.updateUI();
+        this.onArActiveChange(true);
 
         const controller = this.renderer.xr.getController(0);
         controller.addEventListener("select", () => {
@@ -304,7 +307,7 @@ export class Classifai3D extends CanvasController {
 
         this.render();
 
-        this.updateUI();
+        this.onArActiveChange(false);
       })
       .catch(() => {});
   };
