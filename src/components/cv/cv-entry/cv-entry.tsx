@@ -8,19 +8,16 @@ import { CVEntryProps } from "./cv-entry.props";
 
 const dateColumnWidth = "155px";
 
-const Container = styled.div<{ $isActive: boolean }>`
+const Container = styled.div<{ $isActive: boolean; $isExpandable: boolean }>`
   background-color: ${(props) =>
     color(props.$isActive ? "cvActiveBackground" : "cvBackground")};
   border-radius: 10px;
-  position: relative;
+  cursor: ${(props) => (props.$isExpandable ? "pointer" : "auto")};
 `;
 
-const Overview = styled(FlexRow)<{ $isExpanded: boolean }>`
+const Overview = styled(FlexRow)`
   gap: 10px;
   padding: 10px;
-
-  /* Limits the click area of the toggle to the overview while expanded. */
-  position: ${(props) => (props.$isExpanded ? "relative" : "static")};
 `;
 
 const OverviewContent = styled(FlexColumn)`
@@ -50,10 +47,6 @@ const StyledLink = styled.a`
 
 const OrganizationLink = styled(StyledLink)`
   text-decoration: none;
-
-  /* Keeps the link clickable above the click area of the toggle. */
-  position: relative;
-  z-index: 1;
 
   &:any-link:hover,
   &:any-link:active {
@@ -116,13 +109,6 @@ const Toggle = styled.button`
   display: flex;
   padding: 0;
 
-  /* Makes the whole card clickable, or only the overview while expanded. */
-  &::after {
-    content: "";
-    inset: 0;
-    position: absolute;
-  }
-
   &:focus-visible {
     outline: 2px solid ${color("focus")};
   }
@@ -177,9 +163,25 @@ export const CVEntry: React.FC<CVEntryProps> = (props) => {
     ...earlierRoles,
   ];
 
+  const handleClick = (event: React.MouseEvent) => {
+    const target = event.target as Element;
+    if (target.closest("a")) return;
+
+    // Selecting text should not toggle the entry.
+    const isSelecting = window.getSelection()?.isCollapsed === false;
+    if (isSelecting && !target.closest("button")) return;
+
+    setIsExpanded(!isExpanded);
+  };
+
   return (
-    <Container $isActive={!end} {...rest}>
-      <Overview $isExpanded={isExpanded}>
+    <Container
+      $isActive={!end}
+      $isExpandable={isExpandable}
+      {...rest}
+      onClick={isExpandable ? handleClick : undefined}
+    >
+      <Overview>
         <OverviewContent>
           <OrganizationContainer>
             <OrganizationHeading>
@@ -223,7 +225,6 @@ export const CVEntry: React.FC<CVEntryProps> = (props) => {
             aria-label={`Details about ${heading} at ${organization}`}
             aria-expanded={isExpanded}
             aria-controls={descriptionId}
-            onClick={() => setIsExpanded(!isExpanded)}
           >
             <StyledChevronIcon $isExpanded={isExpanded} aria-hidden />
           </Toggle>
