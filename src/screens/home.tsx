@@ -2,12 +2,10 @@ import React from "react";
 import styled from "styled-components";
 
 import {
-  CVCard,
   ProjectCard,
   Header,
   Heading,
   SocialMedia,
-  Summary,
   ThinScreen,
 } from "../components";
 import { blogs, ContentType, homeOrder, papers, projects } from "../content";
@@ -85,10 +83,6 @@ export const Home: React.FC = () => {
     <ThinScreen>
       <Header />
       <UpperContainer>
-        {/* <StyledSummary /> */}
-        {/* <CVContainer>
-          <CVCard />
-        </CVContainer> */}
         <StyledSocialMedia />
       </UpperContainer>
       <LowerContainer>

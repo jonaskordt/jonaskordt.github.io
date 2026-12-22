@@ -3,11 +3,9 @@ import styled from "styled-components";
 
 import {
   CVEntry,
-  QuickInfo,
   Header,
   Heading,
   SocialMedia,
-  Summary,
   ThinScreen,
 } from "../components";
 import { education, scholarships, volunteering, work } from "../content";
@@ -47,9 +45,6 @@ export const CV: React.FC = () => {
       <Header />
       <Container>
         <StyledSocialMedia hideCv />
-        {/* <Summary isCV /> */}
-        {/* <StyledHeading text="Quick Info" />
-        <QuickInfo /> */}
         <StyledHeading text="Work Experience" />
         {work.map((w) => {
           return (

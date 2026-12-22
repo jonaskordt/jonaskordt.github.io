@@ -40,7 +40,6 @@ export const theme = {
     normal: `${shadowOffset} ${shadowOffset} ${shadowBlur} #d1d9e6, -${shadowOffset} -${shadowOffset} ${shadowBlur} white, -1px -1px 1px white`,
     hover: `${halfShadowOffset} ${halfShadowOffset} ${shadowBlur} #d1d9e6, -${halfShadowOffset} -${halfShadowOffset} ${shadowBlur} white`,
     active: `${halfShadowOffset} ${halfShadowOffset} ${shadowBlur} #d1d9e6 inset, -${halfShadowOffset} -${halfShadowOffset} ${shadowBlur} white inset`,
-    progress: "1px 1px 2px #a1a9b6 inset, -1px -1px 2px #eeeeee inset",
     keyCard: `${shadowOffset} ${shadowOffset} ${shadowBlur} #bac1cc, -${shadowOffset} -${shadowOffset} ${shadowBlur} #edeff3, -1px -1px 1px white`,
     keyCardHover: `${halfShadowOffset} ${halfShadowOffset} ${shadowBlur} #bac1cc, -${halfShadowOffset} -${halfShadowOffset} ${shadowBlur} #edeff3`,
     keyCardActive: `${halfShadowOffset} ${halfShadowOffset} ${shadowBlur} #bac1cc inset, -${halfShadowOffset} -${halfShadowOffset} ${shadowBlur} #edeff3 inset`,

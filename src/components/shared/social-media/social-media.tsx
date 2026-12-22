@@ -67,9 +67,6 @@ export const SocialMedia: React.FC<SocialMediaProps> = ({
       <StyledCard link="https://github.com/jonaskordt">
         <StyledImg src={gitHubIcon} alt="" />
       </StyledCard>
-      {/* <StyledCard link="https://twitter.com/oJonasss">
-        <StyledImg src={twitterIcon} alt="" />
-      </StyledCard> */}
     </Container>
   );
 };
