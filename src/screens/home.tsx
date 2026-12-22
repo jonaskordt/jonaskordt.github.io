@@ -100,8 +100,8 @@ export const Home: React.FC = () => {
               c.type === ContentType.Paper
                 ? papers[c.id]
                 : c.type === ContentType.Blog
-                ? blogs[c.id]
-                : projects[c.id];
+                  ? blogs[c.id]
+                  : projects[c.id];
             return (
               <ProjectCard
                 name={content.shortName}

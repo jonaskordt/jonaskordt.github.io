@@ -1,7 +1,7 @@
-export { ReactComponent as SelectIcon } from "./select.svg";
-export { ReactComponent as EraserIcon } from "./eraser.svg";
-export { ReactComponent as DeleteIcon } from "./delete.svg";
-export { ReactComponent as ClearIcon } from "./clear.svg";
-export { ReactComponent as InvertSelectionIcon } from "./invertSelection.svg";
-export { ReactComponent as UndoIcon } from "./undo.svg";
-export { ReactComponent as RedoIcon } from "./redo.svg";
+export { default as SelectIcon } from "./select.svg?react";
+export { default as EraserIcon } from "./eraser.svg?react";
+export { default as DeleteIcon } from "./delete.svg?react";
+export { default as ClearIcon } from "./clear.svg?react";
+export { default as InvertSelectionIcon } from "./invertSelection.svg?react";
+export { default as UndoIcon } from "./undo.svg?react";
+export { default as RedoIcon } from "./redo.svg?react";

@@ -63,14 +63,14 @@ const IconContainer = styled(FlexRow)`
   width: 25px;
 `;
 
-const ActivatableMouseIcon = styled(MouseIcon)<{ selected?: boolean }>`
+const ActivatableMouseIcon = styled(MouseIcon)<{ $selected?: boolean }>`
   * {
-    fill: ${(props) => (props.selected ? "black" : "darkgray")};
+    fill: ${(props) => (props.$selected ? "black" : "darkgray")};
   }
 `;
-const ActivatableTouchIcon = styled(TouchIcon)<{ selected?: boolean }>`
+const ActivatableTouchIcon = styled(TouchIcon)<{ $selected?: boolean }>`
   * {
-    fill: ${(props) => (props.selected ? "black" : "darkgray")};
+    fill: ${(props) => (props.$selected ? "black" : "darkgray")};
   }
 `;
 
@@ -112,13 +112,13 @@ export const Controls: React.FC<ControlsProps> = (props) => {
         <ControlModeContainer>
           <IconContainer>
             <ActivatableMouseIcon
-              selected={controlMode === ControlMode.MOUSE}
+              $selected={controlMode === ControlMode.MOUSE}
               onClick={() => setControlMode(ControlMode.MOUSE)}
             />
           </IconContainer>
           <IconContainer>
             <ActivatableTouchIcon
-              selected={controlMode === ControlMode.TOUCH}
+              $selected={controlMode === ControlMode.TOUCH}
               onClick={() => setControlMode(ControlMode.TOUCH)}
             />
           </IconContainer>

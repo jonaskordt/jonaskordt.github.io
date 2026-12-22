@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
-import { PointerLockControls } from "three/examples/jsm/controls/PointerLockControls";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 
 import { Classifai3D } from "../classifai-3d";
 import { createOrbitControls } from "../creators";
@@ -31,7 +31,7 @@ export class NavigationHandler implements IDisposable {
 
     this.pointerControls = new PointerLockControls(
       this.camera,
-      this.canvas.parentElement!,
+      this.canvas.parentElement,
     );
     const target = this.renderer.meshGroup.localToWorld(
       this.spriteHandler.spriteGroup.position.clone(),

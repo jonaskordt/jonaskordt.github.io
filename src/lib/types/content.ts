@@ -1,3 +1,5 @@
+import { JSX } from "react";
+
 import { CanvasController } from "../../content";
 
 export interface IContent {

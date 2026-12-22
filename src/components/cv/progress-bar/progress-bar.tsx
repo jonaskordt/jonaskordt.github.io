@@ -22,7 +22,7 @@ const Background = styled(Bar)`
   width: 100%;
 `;
 
-const Foreground = styled(Bar)<{ level: number }>`
+const Foreground = styled(Bar)<{ $level: number }>`
   background-color: ${color("blue")};
   background-image: linear-gradient(
     to right,
@@ -30,7 +30,7 @@ const Foreground = styled(Bar)<{ level: number }>`
     #7fb4c7 67%,
     #78a1e4
   );
-  width: ${(props) => props.level * 100}%;
+  width: ${(props) => props.$level * 100}%;
 `;
 
 export const ProgressBar: React.FC<ProgressBarProps> = (props) => {
@@ -39,7 +39,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = (props) => {
   return (
     <Container {...rest}>
       <Background />
-      <Foreground level={level} />
+      <Foreground $level={level} />
     </Container>
   );
 };

@@ -10,7 +10,10 @@ export class ReticleHandler {
 
   public active = false;
 
-  constructor(private renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
+  constructor(
+    private renderer: THREE.WebGLRenderer,
+    scene: THREE.Scene,
+  ) {
     this.reticle = createReticle();
     this.reticle.visible = false;
 

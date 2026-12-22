@@ -1,2 +1,2 @@
-export { ReactComponent as CrosshairIcon } from "./crosshairPointer.svg";
+export { default as CrosshairIcon } from "./crosshairPointer.svg?react";
 export * from "./theme";

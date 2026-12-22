@@ -1,6 +1,3 @@
-// eslint-disable-next-line import/named
-import { ThemeProps as StyledThemeProps } from "styled-components";
-
 const borderColor = "#c7cad0";
 
 const shadowOffset = "5px";
@@ -54,4 +51,3 @@ export const theme = {
 };
 
 export type Theme = typeof theme;
-export type ThemeProps = StyledThemeProps<Theme>;

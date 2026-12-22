@@ -1,5 +1,5 @@
 import React from "react";
-import YouTube from "react-youtube-embed";
+import { YouTubeEmbed } from "../../components/blog/youtube-embed";
 
 import { CenteredHeading } from "../../components/shared/heading";
 
@@ -32,7 +32,7 @@ export const bachelorThesisBlog = (
       <a href="/#/projects/classifai3D">try it out yourself</a>.
     </p>
     <div>
-      <YouTube id="2O-99Zb-JR0" />
+      <YouTubeEmbed id="2O-99Zb-JR0" />
     </div>
     <p>For access to the full thesis, contact me.</p>
   </div>

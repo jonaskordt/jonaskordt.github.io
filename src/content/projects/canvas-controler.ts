@@ -5,6 +5,8 @@ import { noControls, Controls } from "../../lib";
 export class CanvasController {
   public controls: Controls = noControls;
 
+  protected disposed = false;
+
   private resizeSensor: ResizeSensor;
 
   constructor(
@@ -17,6 +19,7 @@ export class CanvasController {
   }
 
   public dispose(): void {
+    this.disposed = true;
     this.resizeSensor.detach();
   }
 

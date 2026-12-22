@@ -34,7 +34,8 @@ import { ClickPosition, Pixel, Tool } from "./types";
 import { getIntersectionsFromClickPosition, resizeRenderer } from "./utils";
 
 export class Classifai3D extends CanvasController {
-  private keyEventHandler!: KeyEventHandler;
+  // Only available once the geometries are loaded.
+  private keyEventHandler?: KeyEventHandler;
 
   private renderer: THREE.WebGLRenderer;
   public camera: THREE.PerspectiveCamera;
@@ -128,6 +129,8 @@ export class Classifai3D extends CanvasController {
 
     // eslint-disable-next-line @typescript-eslint/no-floating-promises
     Promise.all(getConnectedStructureGeometries()).then((geometries) => {
+      if (this.disposed) return;
+
       this.meshes = createMeshes(geometries);
       this.materials = getMaterials(this.meshes);
 
@@ -163,7 +166,10 @@ export class Classifai3D extends CanvasController {
     this.canvas.removeEventListener("touchstart", this.fakeClickOnTouchStart);
 
     this.navigator.dispose();
-    this.keyEventHandler.dispose();
+    this.keyEventHandler?.dispose();
+
+    this.renderer.setAnimationLoop(null);
+    this.renderer.dispose();
   }
 
   protected resizeCanvas(): void {
@@ -177,7 +183,7 @@ export class Classifai3D extends CanvasController {
     const delta = timestamp - this.lastTimestamp;
     this.lastTimestamp = timestamp;
 
-    this.keyEventHandler.tick();
+    this.keyEventHandler?.tick();
 
     if (this.arActive) {
       this.spriteHandler.updateRenderOrder();
@@ -338,8 +344,8 @@ export class Classifai3D extends CanvasController {
         ? hoveredSelectedStructureColor
         : selectedStructureColor
       : this.hovers(index)
-      ? hoveredStructureColor
-      : defaultStructureColor;
+        ? hoveredStructureColor
+        : defaultStructureColor;
 
     this.materials[index].color = new THREE.Color(color);
   };

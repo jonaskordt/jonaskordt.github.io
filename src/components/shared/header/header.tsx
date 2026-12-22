@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { useHistory } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import styled from "styled-components";
 import { color, mediaQuery } from "../../../theme";
 
@@ -49,11 +49,13 @@ const PortraitContainer = styled(ContentContainer)`
 
 export const Header: React.FC<HeaderProps> = (props) => {
   const { thin = false, ...rest } = props;
-  const history = useHistory();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const clickHandler = useCallback(() => {
-    history.push("/");
-  }, [history]);
+    // Do not add another history entry when already on the home page.
+    void navigate("/", { replace: pathname === "/" });
+  }, [navigate, pathname]);
 
   return (
     <Container {...rest}>

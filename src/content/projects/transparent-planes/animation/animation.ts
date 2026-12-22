@@ -1,4 +1,5 @@
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 export const animate = (
   cameraControls: OrbitControls,

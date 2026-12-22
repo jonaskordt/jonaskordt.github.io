@@ -1,10 +1,8 @@
 import { createGlobalStyle } from "styled-components";
 
-import { ThemeProps } from "./theme";
-
 import { color, mediaQuery } from "./utils";
 
-export const GlobalStyles = createGlobalStyle<ThemeProps>`
+export const GlobalStyles = createGlobalStyle`
   body {
     font-family: "Gothic A1", -apple-system, BlinkMacSystemFont, "Segoe UI",
       "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
