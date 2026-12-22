@@ -1,2 +1,2 @@
 export * from "./citation-link";
-export * from "./ciatation-link.props";
+export * from "./citation-link.props";

@@ -1,5 +1,5 @@
 export * from "./animation";
-export * from "./canvas-controler";
+export * from "./canvas-controller";
 export * from "./classifai-3d";
 export * from "./project-canvases";
 export * from "./sphere-dots";

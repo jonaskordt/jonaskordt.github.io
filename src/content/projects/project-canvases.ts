@@ -1,5 +1,5 @@
 import { Animation } from "./animation";
-import { CanvasController } from "./canvas-controler";
+import { CanvasController } from "./canvas-controller";
 import { Classifai3D, Classifai3DControls } from "./classifai-3d";
 import { SphereDots } from "./sphere-dots";
 import { TransparentPlanes } from "./transparent-planes";

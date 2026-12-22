@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-import { CiatationLinkProps } from "./ciatation-link.props";
+import { CitationLinkProps } from "./citation-link.props";
 
 const StyledLink = styled.a`
   color: inherit;
@@ -20,7 +20,7 @@ const StyledLink = styled.a`
   }
 `;
 
-export const CitationLink: React.FC<CiatationLinkProps> = (props) => {
+export const CitationLink: React.FC<CitationLinkProps> = (props) => {
   const { link, ...rest } = props;
 
   return (

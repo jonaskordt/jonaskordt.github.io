@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-import { CanvasController } from "../canvas-controler";
+import { CanvasController } from "../canvas-controller";
 import { animate, forceRender } from "./animation";
 import {
   createCamera,

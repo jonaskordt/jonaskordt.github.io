@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-import { CanvasController } from "../canvas-controler";
+import { CanvasController } from "../canvas-controller";
 import { createWebGLRenderer } from "../three-setup";
 import { sphereDotsControls } from "./sphere-dots.controls";
 import { SubdividedOctahedron } from "./subdivided-octahedron";

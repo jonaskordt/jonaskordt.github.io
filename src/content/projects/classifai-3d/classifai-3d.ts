@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-import { CanvasController } from "../canvas-controler";
+import { CanvasController } from "../canvas-controller";
 import { classifai3DControls } from "./classifai-3d.controls";
 import {
   createCamera,
